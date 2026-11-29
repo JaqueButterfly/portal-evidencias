@@ -1,0 +1,10 @@
+{
+  "description": "Prototyping app with an elegant iPhone-inspired interface for creating structured, feature-rich concepts with ease.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
