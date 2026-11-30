@@ -342,7 +342,13 @@ function BottomNav({
   )
 }
 
-function HomeScreen({ go }: { go: (screen: Screen) => void }) {
+function HomeScreen({
+    go,
+    fotoPerfil,
+  }: {
+    go: (screen: Screen) => void
+    fotoPerfil: string | null
+  }) {
   const cards = [
     {
       screen: "profile" as Screen,
@@ -392,14 +398,41 @@ function HomeScreen({ go }: { go: (screen: Screen) => void }) {
       <header className="home-header">
         <div>
           <p>Buenos días,</p>
-          <h1>¡Hola, Diana!</h1>
+          <h1>¡Hola, Bienvenid@!</h1>
         </div>
         <button
           className="avatar-button"
           onClick={() => go("profile")}
           aria-label="Abrir perfil"
+          style={{
+            width: "45px",
+            height: "45px",
+            minWidth: "45px",
+            minHeight: "45px",
+            borderRadius: "50%",
+            overflow: "hidden",
+            position: "relative",
+            flexShrink: 0,
+          }}
         >
-          DA
+          {fotoPerfil ? (
+            <img
+              src={fotoPerfil}
+              alt="Foto de perfil"
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center",
+                borderRadius: "50%",
+                display: "block",
+              }}
+            />
+          ) : (
+            "DA"
+          )}
         </button>
       </header>
 
@@ -566,12 +599,16 @@ function ModulesScreen({ go }: { go: (screen: Screen) => void }) {
 function ProfileScreen({
   back,
   notify,
+  fotoPerfil,
+  setFotoPerfil,
 }: {
   back: () => void
   notify: (text: string) => void
+  fotoPerfil: string | null
+  setFotoPerfil: (foto: string | null) => void
 }) {
   const [editing, setEditing] = useState(false)
-  const [fotoPerfil, setFotoPerfil] = useState<string | null>(null);
+
   const [profile, setProfile] = useState({
   
     name: "Jaqueline Aparicio",
@@ -610,16 +647,29 @@ function ProfileScreen({
 
      
     <div className="profile-hero">
-      <div className="large-avatar">
-        {fotoPerfil ? (
+      <div
+        className="large-avatar"
+        style={{
+          width: "90px",
+          height: "90px",
+          minWidth: "90px",
+          minHeight: "90px",
+          borderRadius: "50%",
+          position: "relative",
+        }}
+>        {fotoPerfil ? (
           <img
             src={fotoPerfil}
             alt="Foto de perfil"
             style={{
+              position: "absolute",
+              inset: 0,
               width: "100%",
               height: "100%",
               borderRadius: "50%",
               objectFit: "cover",
+              objectPosition: "center",
+              display: "block",
             }}
           />
         ) : (
@@ -651,7 +701,14 @@ function ProfileScreen({
               const lector = new FileReader();
 
               lector.onload = () => {
-                setFotoPerfil(lector.result as string);
+                const imagen = lector.result as string;
+
+                try {
+                  localStorage.setItem("fotoPerfil", imagen);
+                  setFotoPerfil(imagen);
+                } catch {
+                  alert("La fotografía es demasiado grande para guardarla.");
+                }
               };
 
               lector.readAsDataURL(archivo);
@@ -1065,7 +1122,10 @@ function SkillsScreen({
   )
 }
 
-function CvScreen({ go }: { go: (screen: Screen) => void }) {
+function CvScreen({ go, fotoPerfil }: { go: (screen: Screen) => void;
+  fotoPerfil: string | null;
+}) {
+  
   const [sections, setSections] = useState({
     education: true,
     courses: true,
@@ -1091,10 +1151,43 @@ function CvScreen({ go }: { go: (screen: Screen) => void }) {
         <div className="cv-paper">
           <div className="cv-paper-head">
             <div>
-              <h2>Diana Aparicio</h2>
+              <h2>Jaqueline Aparicio</h2>
               <p>Desarrolladora de software</p>
             </div>
-            <div className="cv-avatar">DA</div>
+            <div
+              className="cv-avatar"
+              style={{
+                width: "55px",
+                height: "55px",
+                minWidth: "55px",
+                minHeight: "55px",
+                borderRadius: "50%",
+                overflow: "hidden",
+                position: "relative",
+                flexShrink: 0,
+              }}
+            >
+              {fotoPerfil ? (
+                <img
+                  src={fotoPerfil}
+                  alt="Foto de perfil"
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "center",
+                    borderRadius: "50%",
+                    display: "block",
+                  }}
+                />
+              ) : (
+                "DA"
+              )}
+            </div>
+
+
           </div>
           <div className="cv-contact">
             diana.aparicio@correo.com · 844 123 4567
@@ -1173,7 +1266,24 @@ function CvScreen({ go }: { go: (screen: Screen) => void }) {
                 <h2>Diana Aparicio</h2>
                 <p>Desarrolladora de software</p>
               </div>
-              <div className="cv-avatar">DA</div>
+              <div className="cv-avatar" style={{ overflow: "hidden" }}>
+                {fotoPerfil ? (
+                  <img
+                    src={fotoPerfil}
+                    alt="Foto de perfil"
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      borderRadius: "50%",
+                      objectFit: "cover",
+                      objectPosition: "center",
+                      display: "block",
+                    }}
+                  />
+                ) : (
+                  "DA"
+                )}
+              </div>
             </div>
             <div className="cv-contact">
               diana.aparicio@correo.com · 844 123 4567
@@ -1222,9 +1332,11 @@ function CvBlock({
 function AccountScreen({
   logout,
   go,
+  fotoPerfil,
 }: {
   logout: () => void
   go: (screen: Screen) => void
+  fotoPerfil: string | null
 }) {
   return (
     <div className="page account-page">
@@ -1238,10 +1350,42 @@ function AccountScreen({
         }
       />
       <button className="account-profile" onClick={() => go("profile")}>
-        <span className="large-avatar small">DA</span>
+
+        <span
+          className="large-avatar small"
+          style={{
+            width: "50px",
+            height: "50px",
+            minWidth: "50px",
+            minHeight: "50px",
+            borderRadius: "50%",
+            overflow: "hidden",
+            position: "relative",
+            flexShrink: 0,
+          }}
+        >
+          {fotoPerfil ? (
+            <img
+              src={fotoPerfil}
+              alt="Foto de perfil"
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center",
+                borderRadius: "50%",
+                display: "block",
+              }}
+            />
+          ) : (
+            "DA"
+          )}
+        </span>
         <span>
-          <strong>Diana Aparicio</strong>
-          <small>diana.aparicio@correo.com</small>
+          <strong>Jaqueline Aparicio</strong>
+          <small>jaqueline.aparicio@correo.com</small>
         </span>
         <ChevronRight size={18} />
       </button>
@@ -1296,6 +1440,12 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>("home")
   const [entries, setEntries] = useState(initialEntries)
   const [toast, setToast] = useState("")
+
+  // Fotografía compartida entre todas las pantallas
+  const [fotoPerfil, setFotoPerfil] = useState<string | null>(
+    () => localStorage.getItem("fotoPerfil")
+  );
+
   const topLevel = ["home", "modules", "cv", "account"].includes(screen)
 
   const activeEntries = useMemo(() => {
@@ -1337,10 +1487,21 @@ export default function App() {
       <div className="phone">
         <StatusBar />
         <div className="screen-content">
-          {screen === "home" && <HomeScreen go={setScreen} />}
+
+          {screen === "home" && (
+            <HomeScreen
+              go={setScreen}
+              fotoPerfil={fotoPerfil}
+            />
+          )}
           {screen === "modules" && <ModulesScreen go={setScreen} />}
           {screen === "profile" && (
-            <ProfileScreen back={() => setScreen("modules")} notify={notify} />
+            <ProfileScreen 
+              back={() => setScreen("modules")} 
+              notify={notify} 
+              fotoPerfil={fotoPerfil} 
+              setFotoPerfil={setFotoPerfil} 
+            />
           )}
           {(screen === "academic" ||
             screen === "courses" ||
@@ -1357,10 +1518,17 @@ export default function App() {
           {screen === "skills" && (
             <SkillsScreen back={() => setScreen("modules")} notify={notify} />
           )}
-          {screen === "cv" && <CvScreen go={setScreen} />}
+          {screen === "cv" && (
+            <CvScreen
+              go={setScreen}
+              fotoPerfil={fotoPerfil}
+            />
+          )}
+
           {screen === "account" && (
             <AccountScreen
               go={setScreen}
+              fotoPerfil={fotoPerfil}
               logout={() => {
                 setAuthenticated(false)
                 setScreen("home")
